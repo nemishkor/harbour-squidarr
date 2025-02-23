@@ -6,11 +6,14 @@ AuthService::AuthService(Api &api,
     QObject(parent),
     api(api),
     settings(settings),
-    request(api.getRequestInfo(Api::WorkerName::ApiInfo)),
-    model(new ApiInfoModel(this))
+    request(api.getRequestInfo(Api::WorkerName::ApiInfo))
 {
     connect(&api, &Api::loadApiInfoDone, this, &AuthService::recieveApiInfo);
+}
 
+void AuthService::useApiInfoModel(ApiInfoModel *model)
+{
+    this->model = model;
     model->setUrl(settings.getApiUrl());
     model->setKey(settings.getApiKey());
 }
@@ -36,11 +39,6 @@ void AuthService::save()
 RequestInfo *AuthService::getRequest() const
 {
     return request;
-}
-
-ApiInfoModel *AuthService::getModel() const
-{
-    return model;
 }
 
 void AuthService::recieveApiInfo(QByteArray &data)

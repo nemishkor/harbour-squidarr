@@ -6,6 +6,8 @@
 
 #include "src/app.h"
 #include "src/logger.h"
+#include "src/models/apiinfomodel.h"
+#include "src/models/arrtype.h"
 #include "src/models/radarrindexer.h"
 
 int main(int argc, char *argv[])
@@ -22,6 +24,8 @@ int main(int argc, char *argv[])
     qInfo() << "applicationName" << guiApp->applicationName();
     qInfo() << "organizationName" << guiApp->organizationName();
 
+    qmlRegisterType<ApiInfoModel>("nemishkor.Squidarr", 1, 0, "ApiInfoModel");
+    qmlRegisterType<ArrType>("nemishkor.Squidarr", 1, 0, "ArrType");
     qmlRegisterType<RadArrIndexer>("nemishkor.Squidarr", 1, 0, "RadArrIndexer");
 
     App app(view.data()->rootContext());

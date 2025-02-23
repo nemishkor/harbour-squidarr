@@ -22,6 +22,7 @@ SOURCES += src/harbour-squidarr.cpp \
     src/forms/nullform.cpp \
     src/logger.cpp \
     src/models/apiinfomodel.cpp \
+    src/models/arrtype.cpp \
     src/models/radarrindexer.cpp \
     src/models/radarrindexerfield.cpp \
     src/models/radarrindexerfields.cpp \
@@ -39,10 +40,10 @@ DISTFILES += qml/harbour-squidarr.qml \
     qml/components/FullPageRequestProgress.qml \
     qml/components/RadArrIndexerListItem.qml \
     qml/cover/CoverPage.qml \
-    qml/pages/LoginPage.qml \
-    qml/pages/MenuPage.qml \
+    qml/pages/HomePage.qml \
     qml/pages/RadArrIndexerPage.qml \
     qml/pages/RadArrIndexersPage.qml \
+    qml/pages/RadArrLoginPage.qml \
     rpm/harbour-squidarr.changes.in \
     rpm/harbour-squidarr.changes.run.in \
     rpm/harbour-squidarr.spec \
@@ -69,6 +70,7 @@ HEADERS += \
     src/forms/nullform.h \
     src/logger.h \
     src/models/apiinfomodel.h \
+    src/models/arrtype.h \
     src/models/radarrindexer.h \
     src/models/radarrindexerfield.h \
     src/models/radarrindexerfields.h \

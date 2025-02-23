@@ -6,8 +6,8 @@ Settings::Settings(QObject *parent) : QObject(parent)
         QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation)
         + "/" + QCoreApplication::applicationName() + ".conf";
     settings = new QSettings(settingsPath, QSettings::NativeFormat);
-    apiKey = settings->value("apiKey", "").toString();
-    apiUrl = settings->value("apiUrl", "").toString();
+    apiKey = settings->value("radArrApiKey", "").toString();
+    apiUrl = settings->value("radArrApiUrl", "").toString();
 }
 
 const QString &Settings::getApiKey() const
@@ -21,7 +21,7 @@ void Settings::setApiKey(const QString &newApiKey)
     if (apiKey == newApiKey)
         return;
     apiKey = newApiKey;
-    settings->setValue("apiKey", apiKey);
+    settings->setValue("radArrApiKey", apiKey);
     emit apiKeyChanged();
 }
 
@@ -36,6 +36,6 @@ void Settings::setApiUrl(const QString &newApiUrl)
     if (apiUrl == newApiUrl)
         return;
     apiUrl = newApiUrl;
-    settings->setValue("apiUrl", apiUrl);
+    settings->setValue("radArrApiUrl", apiUrl);
     emit apiUrlChanged();
 }

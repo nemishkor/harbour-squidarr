@@ -14,18 +14,17 @@ class AuthService : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(RequestInfo * request READ getRequest CONSTANT)
-    Q_PROPERTY(ApiInfoModel * model READ getModel CONSTANT)
 
 public:
     AuthService(Api &api,
                 Settings &settings,
                 QObject *parent);
 
+    Q_INVOKABLE void useApiInfoModel(ApiInfoModel *model);
     Q_INVOKABLE void test();
     Q_INVOKABLE void save();
 
     RequestInfo *getRequest() const;
-    ApiInfoModel *getModel() const;
 
 private:
     // deps begin

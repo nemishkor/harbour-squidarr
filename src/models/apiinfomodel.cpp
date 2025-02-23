@@ -43,3 +43,16 @@ void ApiInfoModel::setVersion(const QString &newVersion)
     version = newVersion;
     emit versionChanged();
 }
+
+ArrType::Type ApiInfoModel::getType() const
+{
+    return type;
+}
+
+void ApiInfoModel::setType(ArrType::Type newType)
+{
+    if (type == newType)
+        return;
+    type = newType;
+    emit typeChanged();
+}
