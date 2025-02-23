@@ -36,6 +36,15 @@ void AuthService::save()
     model->setVersion(QString());
 }
 
+void AuthService::logout(ArrType *type)
+{
+    if (type->getType() == ArrType::RAD_ARR) {
+        settings.setApiUrl(QString());
+        settings.setApiKey(QString());
+        qDebug() << "logout from radArr";
+    }
+}
+
 RequestInfo *AuthService::getRequest() const
 {
     return request;

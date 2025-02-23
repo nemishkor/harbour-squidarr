@@ -122,7 +122,7 @@ Page {
                     text: qsTr("Save and continue")
                     onClicked: {
                         page.service.save()
-                        pageStack.animatorReplaceAbove(null, Qt.resolvedUrl("MenuPage.qml"))
+                        pageStack.animatorReplaceAbove(null, Qt.resolvedUrl("HomePage.qml"))
                     }
                 }
             }

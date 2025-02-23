@@ -16,6 +16,32 @@
     </message>
 </context>
 <context>
+    <name>HomePage</name>
+    <message>
+        <source>Indexers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LogoutDialog</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Do you want to logout and forget credentials to your Arr service?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RadArrIndexersPage</name>
     <message>
         <source>There are no indexes</source>
@@ -62,6 +88,21 @@
     </message>
     <message>
         <source>Save and continue</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RadArrLogoutPage</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Do you want to logout and forget credentials to your RadArr service?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Confirm</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

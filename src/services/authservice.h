@@ -9,6 +9,7 @@
 #include "src/settings.h"
 #include "src/models/requestinfo.h"
 #include "src/models/apiinfomodel.h"
+#include "src/models/arrtype.h"
 
 class AuthService : public QObject
 {
@@ -23,6 +24,7 @@ public:
     Q_INVOKABLE void useApiInfoModel(ApiInfoModel *model);
     Q_INVOKABLE void test();
     Q_INVOKABLE void save();
+    Q_INVOKABLE void logout(ArrType *);
 
     RequestInfo *getRequest() const;
 
