@@ -33,13 +33,13 @@ public:
     void getIndexers();
     void getIndexer(int id);
     void getMovies();
+    QNetworkRequest buildRequest(const QUrl &url);
+    QUrl buildUrl(const QString &url, const QUrlQuery &query);
+    QUrl buildUrl(const QString &url);
 
 private:
     Settings &settings;
     QNetworkAccessManager networkManager;
-    QUrl buildUrl(const QString &url, const QUrlQuery &query);
-    QUrl buildUrl(const QString &url);
-    QNetworkRequest buildRequest(const QUrl &url);
     QNetworkRequest buildRequest(const QUrl &url, const QString &apiKey);
     QNetworkRequest buildRequest(const QString &endpoint);
     QNetworkRequest buildRequest(const QString &endpoint, const QUrlQuery &query);

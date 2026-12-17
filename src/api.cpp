@@ -66,6 +66,10 @@ QUrl Api::buildUrl(const QString &url, const QUrlQuery &query)
 
 QUrl Api::buildUrl(const QString &url)
 {
+    if (url.startsWith("/")) {
+        QString newUrl = url;
+        return QUrl(baseUrl + newUrl.remove(0, 1));
+    }
     return QUrl(baseUrl + url);
 }
 

@@ -18,6 +18,7 @@ public:
     void add(const QJsonDocument &json);
     void add(const QJsonObject &json);
     void clear();
+    void updatePosterUrl(const QString &sourceUrl, const QString &localUrl);
 
 protected:
     enum Roles {

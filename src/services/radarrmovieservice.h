@@ -12,6 +12,7 @@
 #include "src/settings.h"
 #include "src/models/requestinfo.h"
 #include "src/models/radarrmovieslistmodel.h"
+#include "src/services/postercache.h"
 
 class RadArrMovieService : public QObject
 {
@@ -30,11 +31,13 @@ private:
     Settings &settings;
     RadArrMoviesListModel *model;
     RequestInfo *request;
+    PosterCache *posterCache;
 
-    QString buildCoverUrl(const QString &url, bool addApiKey) const;
+    QString buildCoverUrl(const QString &url) const;
 
 public slots:
     void moviesAreLoaded(QByteArray &data);
+    void posterCached(const QString &sourceUrl, const QString &localUrl);
 };
 
 #endif // RADARRMOVIESERVICE_H

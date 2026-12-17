@@ -5,9 +5,11 @@ RadArrMovieService::RadArrMovieService(Api &api, Settings &settings, QObject *pa
     api(api),
     settings(settings),
     model(new RadArrMoviesListModel(this)),
-    request(api.getRequestInfo(Api::WorkerName::GetMovies))
+    request(api.getRequestInfo(Api::WorkerName::GetMovies)),
+    posterCache(new PosterCache(api, this))
 {
     connect(&api, &Api::getMoviesDone, this, &RadArrMovieService::moviesAreLoaded);
+    connect(posterCache, &PosterCache::cached, this, &RadArrMovieService::posterCached);
 }
 
 RadArrMoviesListModel *RadArrMovieService::getModel() const
@@ -22,36 +24,14 @@ RequestInfo *RadArrMovieService::getRequest() const
     return request;
 }
 
-QString RadArrMovieService::buildCoverUrl(const QString &url, bool addApiKey) const
+QString RadArrMovieService::buildCoverUrl(const QString &url) const
 {
     if (url.isEmpty())
         return QString();
 
     QUrl coverUrl(url);
     if (coverUrl.isRelative()) {
-        QUrl baseUrl(settings.getApiUrl());
-        QString basePath = baseUrl.path();
-        QString coverPath = coverUrl.path();
-
-        if (coverPath.startsWith("/")) {
-            while (basePath.endsWith("/"))
-                basePath.chop(1);
-            baseUrl.setPath(basePath + coverPath);
-            baseUrl.setQuery(coverUrl.query());
-            coverUrl = baseUrl;
-        } else {
-            if (!basePath.endsWith("/"))
-                basePath.append("/");
-            baseUrl.setPath(basePath);
-            coverUrl = baseUrl.resolved(coverUrl);
-        }
-    }
-
-    if (addApiKey) {
-        QUrlQuery query(coverUrl);
-        query.removeAllQueryItems("apikey");
-        query.addQueryItem("apikey", settings.getApiKey());
-        coverUrl.setQuery(query);
+        return api.buildUrl(url).toString();
     }
 
     return coverUrl.toString();
@@ -67,17 +47,34 @@ void RadArrMovieService::moviesAreLoaded(QByteArray &data)
         RadArrMovieImages images;
         images.add(movie["images"].toArray());
 
-        QString posterUrl = buildCoverUrl(images.getUrlByCoverType("poster"), true);
+        QString posterUrl = buildCoverUrl(images.getUrlByCoverType("poster"));
         QString remotePosterUrl = images.getRemoteUrlByCoverType("poster");
         if (remotePosterUrl.isEmpty())
             remotePosterUrl = movie["remotePoster"].toString();
 
+//        qDebug() << "posterUrl" << posterUrl;
+
+        const QString cachedPosterUrl = posterCache->cachedFileUrl(posterUrl);
+
+//        qDebug() << "cachedPosterUrl" << cachedPosterUrl;
+        if (!cachedPosterUrl.isEmpty()) {
+            posterUrl = cachedPosterUrl;
+            qDebug() << "Cache hit" << posterUrl;
+        } else
+            posterCache->cache(posterUrl);
+
         movie.insert("posterUrl", posterUrl);
-        movie.insert("remotePosterUrl", buildCoverUrl(remotePosterUrl, false));
+        movie.insert("remotePosterUrl", buildCoverUrl(remotePosterUrl));
+//        qDebug() << "remotePosterUrl" << movie["remotePosterUrl"].toString();
         movies.replace(i, movie);
     }
 
     model->clear();
     model->add(QJsonDocument(movies));
     qDebug() << "RadArrMovieService: get list using API - done";
+}
+
+void RadArrMovieService::posterCached(const QString &sourceUrl, const QString &localUrl)
+{
+    model->updatePosterUrl(sourceUrl, localUrl);
 }

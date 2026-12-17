@@ -88,6 +88,21 @@ void RadArrMoviesListModel::clear()
     endResetModel();
 }
 
+void RadArrMoviesListModel::updatePosterUrl(const QString &sourceUrl, const QString &localUrl)
+{
+    if (sourceUrl.isEmpty() || localUrl.isEmpty())
+        return;
+
+    for (int row = 0; row < items.size(); row++) {
+        if (items[row].getPosterUrl() != sourceUrl)
+            continue;
+
+        items[row].setPosterUrl(localUrl);
+        const QModelIndex itemIndex = index(row, 0);
+        emit dataChanged(itemIndex, itemIndex, QVector<int>() << PosterUrlRole);
+    }
+}
+
 QHash<int, QByteArray> RadArrMoviesListModel::roleNames() const
 {
     QHash<int, QByteArray> roles;
