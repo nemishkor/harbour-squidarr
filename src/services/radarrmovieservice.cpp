@@ -17,6 +17,7 @@ RadArrMovieService::RadArrMovieService(Api &api, Settings &settings, QObject *pa
 {
     connect(&api, &Api::getMoviesDone, this, &RadArrMovieService::moviesAreLoaded);
     connect(posterCache, &PosterCache::cached, this, &RadArrMovieService::posterCached);
+    connect(request, &RequestInfo::stateChanged, this, &RadArrMovieService::requestStateChanged);
 }
 
 RadArrMoviesListModel *RadArrMovieService::getModel() const
@@ -72,10 +73,12 @@ void RadArrMovieService::moviesAreLoaded(QByteArray &data)
     }
 
     const QJsonArray movies = document.array();
+    const QJsonArray cachedMoviesArray = cache->readArray(moviesCacheKey);
     const QByteArray serializedMovies = QJsonDocument(movies).toJson(QJsonDocument::Compact);
-    const QByteArray cachedMovies = QJsonDocument(cache->readArray(moviesCacheKey)).toJson(QJsonDocument::Compact);
-    if (serializedMovies == cachedMovies) {
+    const QByteArray cachedMovies = QJsonDocument(cachedMoviesArray).toJson(QJsonDocument::Compact);
+    if (!cachedMoviesArray.isEmpty() && serializedMovies == cachedMovies) {
         qDebug() << "RadArrMovieService: API list matches cache";
+        emit moviesAreUpToDate();
         return;
     }
 
@@ -121,4 +124,17 @@ void RadArrMovieService::applyMovies(QJsonArray movies)
 void RadArrMovieService::posterCached(const QString &sourceUrl, const QString &localUrl)
 {
     model->updatePosterUrl(sourceUrl, localUrl);
+}
+
+void RadArrMovieService::requestStateChanged()
+{
+    if (request->getState() != RequestInfo::Failed)
+        return;
+
+    QString error = request->getError();
+    if (error.isEmpty())
+        error = QStringLiteral("Opps. Something went wrong. Failed request to the server");
+
+    qWarning() << "RadArrMovieService: get list using API - failed:" << error;
+    emit moviesLoadFailed(error);
 }

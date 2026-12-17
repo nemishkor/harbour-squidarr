@@ -161,6 +161,14 @@
         <source>Refresh</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Movies are up to date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to load movies</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RadArrMoviesViewModeDialog</name>

@@ -30,6 +30,11 @@ ListItem {
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
             source: root.localPosterFailed || !root.posterUrl ? root.remotePosterUrl : root.posterUrl
+            opacity: status === Image.Ready ? 1.0 : 0.0
+
+            Behavior on opacity {
+                FadeAnimation { duration: 400 }
+            }
 
             onStatusChanged: {
                 if (status === Image.Error && !root.localPosterFailed && root.posterUrl && root.remotePosterUrl)

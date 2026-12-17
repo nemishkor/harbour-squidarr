@@ -78,8 +78,6 @@ void ApiWorker::error(QNetworkReply::NetworkError code)
         return;
     }
 
-    requestInfo.setState(RequestInfo::Failed);
-
     if (code == QNetworkReply::TimeoutError) {
         requestInfo.setError("Opps. Timeout error");
     } else if (code == QNetworkReply::SslHandshakeFailedError) {
@@ -96,6 +94,8 @@ void ApiWorker::error(QNetworkReply::NetworkError code)
         qWarning() << "ApiWorker: failed request with unknown error code" << code;
         requestInfo.setError("Opps. Something went wrong. Failed request to the server");
     }
+
+    requestInfo.setState(RequestInfo::Failed);
 
     reply->deleteLater();
 }

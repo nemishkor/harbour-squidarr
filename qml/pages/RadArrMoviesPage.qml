@@ -10,6 +10,12 @@ Page {
 
     Component.onCompleted: root.service.load()
 
+    Connections {
+        target: root.service
+        onMoviesAreUpToDate: Notices.show(qsTr("Movies are up to date"))
+        onMoviesLoadFailed: Notices.show(error ? error : qsTr("Failed to load movies"))
+    }
+
     Loader {
         anchors.fill: parent
         active: !root.service.hasMovies

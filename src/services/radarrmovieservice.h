@@ -45,10 +45,13 @@ private:
 
 signals:
     void hasMoviesChanged();
+    void moviesAreUpToDate();
+    void moviesLoadFailed(const QString &error);
 
 public slots:
     void moviesAreLoaded(QByteArray &data);
     void posterCached(const QString &sourceUrl, const QString &localUrl);
+    void requestStateChanged();
 };
 
 #endif // RADARRMOVIESERVICE_H
