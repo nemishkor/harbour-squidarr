@@ -19,12 +19,17 @@ class RadArrMovieService : public QObject
     Q_OBJECT
     Q_PROPERTY(RadArrMoviesListModel * model READ getModel CONSTANT)
     Q_PROPERTY(RequestInfo * request READ getRequest CONSTANT)
+    Q_PROPERTY(bool hasMovies READ hasMovies NOTIFY hasMoviesChanged)
 
 public:
     RadArrMovieService(Api &api, Settings &settings, QObject *parent);
 
     RadArrMoviesListModel *getModel() const;
     RequestInfo *getRequest() const;
+    bool hasMovies() const;
+
+    Q_INVOKABLE void load();
+    Q_INVOKABLE void refresh();
 
 private:
     Api &api;
@@ -34,6 +39,13 @@ private:
     PosterCache *posterCache;
 
     QString buildCoverUrl(const QString &url) const;
+    QString cacheFilePath() const;
+    QJsonArray readCache() const;
+    void writeCache(const QJsonArray &movies) const;
+    void applyMovies(QJsonArray movies);
+
+signals:
+    void hasMoviesChanged();
 
 public slots:
     void moviesAreLoaded(QByteArray &data);

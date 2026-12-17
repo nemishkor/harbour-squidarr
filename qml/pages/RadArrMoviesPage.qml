@@ -7,9 +7,16 @@ Page {
     id: root
 
     property var service: app.radArrMovieService
-    property var moviesModel: root.service.model
 
-    FullPageRequestProgress { requestInfo: root.service.request }
+    Component.onCompleted: root.service.load()
+
+    Loader {
+        anchors.fill: parent
+        active: !root.service.hasMovies
+        sourceComponent: Component {
+            FullPageRequestProgress { requestInfo: root.service.request }
+        }
+    }
 
     Loader {
         anchors.fill: parent
@@ -22,9 +29,16 @@ Page {
         SilicaGridView {
             id: gridView
 
+            PullDownMenu {
+                MenuItem {
+                    text: qsTr("Refresh")
+                    onClicked: root.service.refresh()
+                }
+            }
+
             header: MoviesPageHeader {}
             anchors.fill: parent
-            model: root.moviesModel
+            model: root.service.model
             currentIndex: -1
             quickScroll: false
             cellWidth: Math.floor(width / 2)
@@ -56,9 +70,16 @@ Page {
         SilicaListView {
             id: listView
 
+            PullDownMenu {
+                MenuItem {
+                    text: qsTr("Refresh")
+                    onClicked: root.service.refresh()
+                }
+            }
+
             header: MoviesPageHeader {}
             anchors.fill: parent
-            model: root.moviesModel
+            model: root.service.model
             currentIndex: -1
             quickScroll: false
 

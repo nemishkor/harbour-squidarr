@@ -157,6 +157,10 @@
         <source>There are no movies</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RadArrMoviesViewModeDialog</name>
