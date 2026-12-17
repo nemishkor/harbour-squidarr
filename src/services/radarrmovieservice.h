@@ -50,6 +50,7 @@ signals:
 
 public slots:
     void moviesAreLoaded(QByteArray &data);
+    void sortByChanged();
     void posterCached(const QString &sourceUrl, const QString &localUrl);
     void requestStateChanged();
 };

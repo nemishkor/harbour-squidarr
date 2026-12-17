@@ -19,6 +19,7 @@ public:
     void add(const QJsonObject &json);
     void clear();
     void updatePosterUrl(const QString &sourceUrl, const QString &localUrl);
+    void sortBy(const QString &field);
 
 protected:
     enum Roles {
@@ -31,6 +32,9 @@ protected:
         IsAvailableRole,
         PosterUrlRole,
         RemotePosterUrlRole,
+        AddedRole,
+        ReleaseDateRole,
+        ImdbRatingRole,
     };
     QList<RadArrMovieListItem> items;
     QHash<int, QByteArray> roleNames() const override;

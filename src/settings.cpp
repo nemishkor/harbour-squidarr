@@ -1,5 +1,12 @@
 #include "settings.h"
 
+#include <QStringList>
+
+namespace {
+const QStringList radarrMoviesSortFields = QStringList()
+        << "added" << "ratings.imdb" << "year" << "releaseDate" << "status";
+}
+
 Settings::Settings(QObject *parent) : QObject(parent)
 {
     const QString settingsPath =
@@ -11,6 +18,10 @@ Settings::Settings(QObject *parent) : QObject(parent)
     radarrMoviesViewMode = settings->value("radarrMoviesViewMode", "grid").toString();
     if (radarrMoviesViewMode != "grid" && radarrMoviesViewMode != "list") {
         radarrMoviesViewMode = "grid";
+    }
+    radarrMoviesSortBy = settings->value("radarrMoviesSortBy", "added").toString();
+    if (!radarrMoviesSortFields.contains(radarrMoviesSortBy)) {
+        radarrMoviesSortBy = "added";
     }
 }
 
@@ -56,4 +67,18 @@ void Settings::setRadarrMoviesViewMode(const QString &newRadarrMoviesViewMode)
     radarrMoviesViewMode = newRadarrMoviesViewMode;
     settings->setValue("radarrMoviesViewMode", radarrMoviesViewMode);
     emit radarrMoviesViewModeChanged();
+}
+
+const QString &Settings::getRadarrMoviesSortBy() const
+{
+    return radarrMoviesSortBy;
+}
+
+void Settings::setRadarrMoviesSortBy(const QString &newRadarrMoviesSortBy)
+{
+    if (radarrMoviesSortBy == newRadarrMoviesSortBy || !radarrMoviesSortFields.contains(newRadarrMoviesSortBy))
+        return;
+    radarrMoviesSortBy = newRadarrMoviesSortBy;
+    settings->setValue("radarrMoviesSortBy", radarrMoviesSortBy);
+    emit radarrMoviesSortByChanged();
 }

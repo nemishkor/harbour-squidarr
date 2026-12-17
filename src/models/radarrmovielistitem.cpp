@@ -1,6 +1,7 @@
 #include "radarrmovielistitem.h"
 
-RadArrMovieListItem::RadArrMovieListItem()
+RadArrMovieListItem::RadArrMovieListItem() :
+    imdbRating(0)
 {
 
 }
@@ -153,4 +154,34 @@ const QString &RadArrMovieListItem::getRemotePosterUrl() const
 void RadArrMovieListItem::setRemotePosterUrl(const QString &newRemotePosterUrl)
 {
     remotePosterUrl = newRemotePosterUrl;
+}
+
+const QString &RadArrMovieListItem::getAdded() const
+{
+    return added;
+}
+
+void RadArrMovieListItem::setAdded(const QString &newAdded)
+{
+    added = newAdded;
+}
+
+const QString &RadArrMovieListItem::getReleaseDate() const
+{
+    return releaseDate;
+}
+
+void RadArrMovieListItem::setReleaseDate(const QString &newReleaseDate)
+{
+    releaseDate = newReleaseDate;
+}
+
+double RadArrMovieListItem::getImdbRating() const
+{
+    return imdbRating;
+}
+
+void RadArrMovieListItem::setImdbRating(double newImdbRating)
+{
+    imdbRating = newImdbRating;
 }

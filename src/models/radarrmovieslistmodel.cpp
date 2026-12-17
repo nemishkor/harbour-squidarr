@@ -2,6 +2,8 @@
 
 #include <QDebug>
 
+#include <algorithm>
+
 RadArrMoviesListModel::RadArrMoviesListModel(QObject *parent) : QAbstractListModel(parent)
 {
 
@@ -36,6 +38,12 @@ QVariant RadArrMoviesListModel::data(const QModelIndex &index, int role) const
         return item.getPosterUrl();
     if (role == RemotePosterUrlRole)
         return item.getRemotePosterUrl();
+    if (role == AddedRole)
+        return item.getAdded();
+    if (role == ReleaseDateRole)
+        return item.getReleaseDate();
+    if (role == ImdbRatingRole)
+        return item.getImdbRating();
     return QVariant();
 }
 
@@ -78,6 +86,9 @@ void RadArrMoviesListModel::add(const QJsonObject &json)
     item.setImages(images);
     item.setPosterUrl(json["posterUrl"].toString());
     item.setRemotePosterUrl(json["remotePosterUrl"].toString());
+    item.setAdded(json["added"].toString());
+    item.setReleaseDate(json["releaseDate"].toString());
+    item.setImdbRating(json["ratings"].toObject()["imdb"].toObject()["value"].toDouble());
     add(item);
 }
 
@@ -103,6 +114,29 @@ void RadArrMoviesListModel::updatePosterUrl(const QString &sourceUrl, const QStr
     }
 }
 
+void RadArrMoviesListModel::sortBy(const QString &field)
+{
+    if (items.isEmpty())
+        return;
+
+    qDebug() << "RadArrMoviesListModel: sort by" << field;
+
+    beginResetModel();
+    std::stable_sort(items.begin(), items.end(),
+                     [&field](const RadArrMovieListItem &left, const RadArrMovieListItem &right) {
+        if (field == "ratings.imdb")
+            return left.getImdbRating() > right.getImdbRating();
+        if (field == "year")
+            return left.getYear() > right.getYear();
+        if (field == "releaseDate")
+            return left.getReleaseDate() > right.getReleaseDate();
+        if (field == "status")
+            return left.getStatus().compare(right.getStatus(), Qt::CaseInsensitive) < 0;
+        return left.getAdded() > right.getAdded();
+    });
+    endResetModel();
+}
+
 QHash<int, QByteArray> RadArrMoviesListModel::roleNames() const
 {
     QHash<int, QByteArray> roles;
@@ -115,5 +149,8 @@ QHash<int, QByteArray> RadArrMoviesListModel::roleNames() const
     roles[IsAvailableRole] = "isAvailable";
     roles[PosterUrlRole] = "posterUrl";
     roles[RemotePosterUrlRole] = "remotePosterUrl";
+    roles[AddedRole] = "added";
+    roles[ReleaseDateRole] = "releaseDate";
+    roles[ImdbRatingRole] = "imdbRating";
     return roles;
 }

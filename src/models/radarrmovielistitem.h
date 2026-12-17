@@ -55,6 +55,15 @@ public:
     const QString &getRemotePosterUrl() const;
     void setRemotePosterUrl(const QString &newRemotePosterUrl);
 
+    const QString &getAdded() const;
+    void setAdded(const QString &newAdded);
+
+    const QString &getReleaseDate() const;
+    void setReleaseDate(const QString &newReleaseDate);
+
+    double getImdbRating() const;
+    void setImdbRating(double newImdbRating);
+
 private:
     int id;
     QString title;
@@ -71,6 +80,9 @@ private:
     RadArrMovieImages images;
     QString posterUrl;
     QString remotePosterUrl;
+    QString added;
+    QString releaseDate;
+    double imdbRating;
 };
 
 #endif // RADARRMOVIELISTITEM_H

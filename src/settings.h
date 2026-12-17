@@ -13,6 +13,7 @@ class Settings : public QObject
     Q_PROPERTY(QString apiKey READ getApiKey WRITE setApiKey NOTIFY apiKeyChanged)
     Q_PROPERTY(QString apiUrl READ getApiUrl WRITE setApiUrl NOTIFY apiUrlChanged)
     Q_PROPERTY(QString radarrMoviesViewMode READ getRadarrMoviesViewMode WRITE setRadarrMoviesViewMode NOTIFY radarrMoviesViewModeChanged)
+    Q_PROPERTY(QString radarrMoviesSortBy READ getRadarrMoviesSortBy WRITE setRadarrMoviesSortBy NOTIFY radarrMoviesSortByChanged)
 
 public:
     explicit Settings(QObject *parent = nullptr);
@@ -26,16 +27,21 @@ public:
     const QString &getRadarrMoviesViewMode() const;
     void setRadarrMoviesViewMode(const QString &newRadarrMoviesViewMode);
 
+    const QString &getRadarrMoviesSortBy() const;
+    void setRadarrMoviesSortBy(const QString &newRadarrMoviesSortBy);
+
 private:
     QSettings *settings;
     QString apiUrl;
     QString apiKey;
     QString radarrMoviesViewMode;
+    QString radarrMoviesSortBy;
 
 signals:
     void apiKeyChanged();
     void apiUrlChanged();
     void radarrMoviesViewModeChanged();
+    void radarrMoviesSortByChanged();
 };
 
 #endif // SETTINGS_H

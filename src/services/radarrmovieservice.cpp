@@ -18,6 +18,7 @@ RadArrMovieService::RadArrMovieService(Api &api, Settings &settings, QObject *pa
     connect(&api, &Api::getMoviesDone, this, &RadArrMovieService::moviesAreLoaded);
     connect(posterCache, &PosterCache::cached, this, &RadArrMovieService::posterCached);
     connect(request, &RequestInfo::stateChanged, this, &RadArrMovieService::requestStateChanged);
+    connect(&settings, &Settings::radarrMoviesSortByChanged, this, &RadArrMovieService::sortByChanged);
 }
 
 RadArrMoviesListModel *RadArrMovieService::getModel() const
@@ -118,7 +119,13 @@ void RadArrMovieService::applyMovies(QJsonArray movies)
 
     model->clear();
     model->add(QJsonDocument(movies));
+    model->sortBy(settings.getRadarrMoviesSortBy());
     emit hasMoviesChanged();
+}
+
+void RadArrMovieService::sortByChanged()
+{
+    model->sortBy(settings.getRadarrMoviesSortBy());
 }
 
 void RadArrMovieService::posterCached(const QString &sourceUrl, const QString &localUrl)
