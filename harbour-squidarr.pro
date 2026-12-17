@@ -38,6 +38,7 @@ SOURCES += src/harbour-squidarr.cpp \
     src/models/radarrmovieslistmodel.cpp \
     src/models/requestinfo.cpp \
     src/services/authservice.cpp \
+    src/services/cachestorage.cpp \
     src/services/commandrunner.cpp \
     src/services/postercache.cpp \
     src/services/radarrindexerservice.cpp \
@@ -103,6 +104,7 @@ HEADERS += \
     src/models/radarrmovieslistmodel.h \
     src/models/requestinfo.h \
     src/services/authservice.h \
+    src/services/cachestorage.h \
     src/services/commandrunner.h \
     src/services/entitymanager.h \
     src/services/postercache.h \

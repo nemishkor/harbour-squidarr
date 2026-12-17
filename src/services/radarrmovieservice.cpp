@@ -1,11 +1,10 @@
 #include "radarrmovieservice.h"
 
-#include <QDir>
-#include <QFile>
-#include <QFileInfo>
 #include <QJsonParseError>
-#include <QSaveFile>
-#include <QStandardPaths>
+
+namespace {
+const QString moviesCacheKey = QStringLiteral("movies.json");
+}
 
 RadArrMovieService::RadArrMovieService(Api &api, Settings &settings, QObject *parent) :
     QObject(parent),
@@ -13,7 +12,8 @@ RadArrMovieService::RadArrMovieService(Api &api, Settings &settings, QObject *pa
     settings(settings),
     model(new RadArrMoviesListModel(this)),
     request(api.getRequestInfo(Api::WorkerName::GetMovies)),
-    posterCache(new PosterCache(api, this))
+    posterCache(new PosterCache(api, this)),
+    cache(new CacheStorage(QStringLiteral("radarr"), this))
 {
     connect(&api, &Api::getMoviesDone, this, &RadArrMovieService::moviesAreLoaded);
     connect(posterCache, &PosterCache::cached, this, &RadArrMovieService::posterCached);
@@ -36,7 +36,7 @@ bool RadArrMovieService::hasMovies() const
 
 void RadArrMovieService::load()
 {
-    const QJsonArray cachedMovies = readCache();
+    const QJsonArray cachedMovies = cache->readArray(moviesCacheKey);
     if (!cachedMovies.isEmpty())
         applyMovies(cachedMovies);
 
@@ -61,54 +61,6 @@ QString RadArrMovieService::buildCoverUrl(const QString &url) const
     return coverUrl.toString();
 }
 
-QString RadArrMovieService::cacheFilePath() const
-{
-    const QString appDataLocation = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    if (appDataLocation.isEmpty())
-        return QString();
-
-    return appDataLocation + QStringLiteral("/radarr/movies.json");
-}
-
-QJsonArray RadArrMovieService::readCache() const
-{
-    const QString path = cacheFilePath();
-    if (path.isEmpty())
-        return QJsonArray();
-
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly))
-        return QJsonArray();
-
-    QJsonParseError error;
-    const QJsonDocument document = QJsonDocument::fromJson(file.readAll(), &error);
-    if (error.error != QJsonParseError::NoError || !document.isArray())
-        return QJsonArray();
-
-    qDebug() << "Hit movies cache";
-
-    return document.array();
-}
-
-void RadArrMovieService::writeCache(const QJsonArray &movies) const
-{
-    const QString path = cacheFilePath();
-    if (path.isEmpty())
-        return;
-
-    const QFileInfo fileInfo(path);
-    if (!QDir().mkpath(fileInfo.path()))
-        return;
-
-    QSaveFile file(path);
-    if (!file.open(QIODevice::WriteOnly))
-        return;
-
-    const QByteArray data = QJsonDocument(movies).toJson(QJsonDocument::Compact);
-    if (file.write(data) == data.size())
-        file.commit();
-}
-
 void RadArrMovieService::moviesAreLoaded(QByteArray &data)
 {
     qDebug() << "RadArrMovieService: get list using API - got data";
@@ -121,13 +73,13 @@ void RadArrMovieService::moviesAreLoaded(QByteArray &data)
 
     const QJsonArray movies = document.array();
     const QByteArray serializedMovies = QJsonDocument(movies).toJson(QJsonDocument::Compact);
-    const QByteArray cachedMovies = QJsonDocument(readCache()).toJson(QJsonDocument::Compact);
+    const QByteArray cachedMovies = QJsonDocument(cache->readArray(moviesCacheKey)).toJson(QJsonDocument::Compact);
     if (serializedMovies == cachedMovies) {
         qDebug() << "RadArrMovieService: API list matches cache";
         return;
     }
 
-    writeCache(movies);
+    cache->write(moviesCacheKey, movies);
     applyMovies(movies);
     qDebug() << "RadArrMovieService: get list using API - done";
 }

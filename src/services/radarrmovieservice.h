@@ -12,6 +12,7 @@
 #include "src/settings.h"
 #include "src/models/requestinfo.h"
 #include "src/models/radarrmovieslistmodel.h"
+#include "src/services/cachestorage.h"
 #include "src/services/postercache.h"
 
 class RadArrMovieService : public QObject
@@ -37,11 +38,9 @@ private:
     RadArrMoviesListModel *model;
     RequestInfo *request;
     PosterCache *posterCache;
+    CacheStorage *cache;
 
     QString buildCoverUrl(const QString &url) const;
-    QString cacheFilePath() const;
-    QJsonArray readCache() const;
-    void writeCache(const QJsonArray &movies) const;
     void applyMovies(QJsonArray movies);
 
 signals:

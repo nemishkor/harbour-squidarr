@@ -7,6 +7,7 @@
 #include <QStringList>
 
 #include "src/api.h"
+#include "src/services/cachestorage.h"
 
 class PosterCache : public QObject
 {
@@ -23,11 +24,12 @@ signals:
 
 private:
     Api &api;
+    CacheStorage *storage;
     QNetworkAccessManager networkManager;
     QHash<QString, QStringList> pendingSources;
 
     QString cacheKey(const QString &sourceUrl) const;
-    QString cacheFilePath(const QString &sourceUrl) const;
+    QString cacheFileName(const QString &sourceUrl) const;
 };
 
 #endif // POSTERCACHE_H
