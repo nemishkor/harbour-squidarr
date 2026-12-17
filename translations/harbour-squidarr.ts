@@ -46,6 +46,25 @@
     </message>
 </context>
 <context>
+    <name>MoviesPageHeader</name>
+    <message>
+        <source>Movies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RadArrIndexersPage</name>
     <message>
         <source>There are no indexes</source>
@@ -136,22 +155,6 @@
     <name>RadArrMoviesPage</name>
     <message>
         <source>There are no movies</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Movies</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>View mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>List</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Grid</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

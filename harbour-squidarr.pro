@@ -49,6 +49,7 @@ DISTFILES += qml/harbour-squidarr.qml \
     qml/components/RadArrIndexerListItem.qml \
     qml/components/RadArrMovieGridItem.qml \
     qml/components/RadArrMovieListItem.qml \
+    qml/components/Radarr/MoviesPageHeader.qml \
     qml/components/Radarr/RadarrIcon.qml \
     qml/cover/CoverPage.qml \
     qml/dialogs/LogoutDialog.qml \

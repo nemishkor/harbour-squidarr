@@ -8,71 +8,12 @@ Page {
 
     property var service: app.radArrMovieService
     property var moviesModel: root.service.model
-    property string viewMode: "grid"
 
     FullPageRequestProgress { requestInfo: root.service.request }
 
-    PageHeader {
-        id: pageHeader
-
-        title: qsTr("Movies")
-        rightMargin: Theme.horizontalPageMargin + Theme.paddingMedium + radArrLogo.width
-
-        RadarrIcon {
-            id: radArrLogo
-
-            anchors.right: parent.right
-            anchors.rightMargin: Theme.horizontalPageMargin
-            anchors.top: parent.top
-            anchors.topMargin: parent.topMargin - Theme.paddingSmall
-        }
-    }
-
-    BackgroundItem {
-        id: viewModeItem
-
-        anchors.top: pageHeader.bottom
-        width: parent.width
-
-        onClicked: {
-            var dialog = pageStack.push(
-                        Qt.resolvedUrl("../dialogs/RadArrMoviesViewModeDialog.qml"),
-                        { viewMode: root.viewMode })
-            dialog.accepted.connect(function() {
-                root.viewMode = dialog.viewMode
-            })
-        }
-
-        Label {
-            id: viewModeLabel
-
-            anchors.left: parent.left
-            anchors.leftMargin: Theme.horizontalPageMargin
-            anchors.right: viewModeIcon.left
-            anchors.rightMargin: Theme.paddingMedium
-            anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("View mode") + ": " + (root.viewMode === "list" ? qsTr("List") : qsTr("Grid"))
-            color: viewModeItem.highlighted ? Theme.highlightColor : Theme.primaryColor
-            truncationMode: TruncationMode.Fade
-        }
-
-        Icon {
-            id: viewModeIcon
-
-            anchors.right: parent.right
-            anchors.rightMargin: Theme.horizontalPageMargin
-            anchors.verticalCenter: parent.verticalCenter
-            source: "image://theme/icon-m-right"
-            color: viewModeItem.highlighted ? Theme.highlightColor : Theme.primaryColor
-        }
-    }
-
     Loader {
-        anchors.top: viewModeItem.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        sourceComponent: root.viewMode === "list" ? listComponent : gridComponent
+        anchors.fill: parent
+        sourceComponent: app.settings.radarrMoviesViewMode === "list" ? listComponent : gridComponent
     }
 
     Component {
@@ -81,6 +22,7 @@ Page {
         SilicaGridView {
             id: gridView
 
+            header: MoviesPageHeader {}
             anchors.fill: parent
             model: root.moviesModel
             currentIndex: -1
@@ -114,6 +56,7 @@ Page {
         SilicaListView {
             id: listView
 
+            header: MoviesPageHeader {}
             anchors.fill: parent
             model: root.moviesModel
             currentIndex: -1
