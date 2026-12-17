@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/octopus.svg</file>
+        <file>images/radarr 128x128.png</file>
+        <file>images/radarr 64x64.png</file>
+    </qresource>
+</RCC>

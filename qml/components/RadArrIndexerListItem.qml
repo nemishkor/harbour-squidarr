@@ -34,7 +34,6 @@ ListItem {
         Label {
             text: root.name
             font.pixelSize: Theme.fontSizeLarge
-            color: Theme.highlightColor
             wrapMode: "WordWrap"
             width: parent.width
         }
@@ -42,7 +41,6 @@ ListItem {
         Label {
             visible: !!root.message
             text: 'message: ' + root.message
-            color: Theme.highlightColor
             wrapMode: "WordWrap"
             width: parent.width
         }
@@ -50,7 +48,6 @@ ListItem {
         Label {
             visible: !!root.message
             text: 'messageType: ' + root.messageType
-            color: Theme.highlightColor
             wrapMode: "WordWrap"
             width: parent.width
         }
@@ -93,6 +90,7 @@ ListItem {
             color: Theme.highlightColor
             wrapMode: "WordWrap"
             width: parent.width
+            font.pixelSize: Theme.fontSizeExtraSmall
         }
     }
 }

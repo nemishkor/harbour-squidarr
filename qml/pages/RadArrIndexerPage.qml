@@ -9,11 +9,13 @@ Page {
     property int entityId
     property var service: app.radArrIndexerService
     property var request: root.service.indexerRequest
-    property var model: root.service.indexer
 
-    Component.onCompleted: {
-        console.error("root.entityId", root.entityId)
-        root.service.loadIndexer(root.entityId)
+    RadArrIndexer {
+        id: model
+        entityId: root.entityId
+        Component.onCompleted: {
+            app.entityManager.load(model)
+        }
     }
 
     FullPageRequestProgress { requestInfo: root.request }
@@ -25,16 +27,15 @@ Page {
         Column {
             id: column
 
-            y: Theme.paddingMedium
             x: Theme.horizontalPageMargin
             width: parent.width - 2 * Theme.horizontalPageMargin
 
             PageHeader {
-                title: root.model.name
+                title: model.name
             }
 
             Label {
-                text: "id: " + root.model.id
+                text: "id: " + model.entityId
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
@@ -42,91 +43,91 @@ Page {
             }
 
             Label {
-                text: 'implementationName: ' + root.model.implementationName
+                text: 'implementationName: ' + model.implementationName
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'implementation: ' + root.model.implementation
+                text: 'implementation: ' + model.implementation
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'configContract: ' + root.model.configContract
+                text: 'configContract: ' + model.configContract
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'infoLink: ' + root.model.infoLink
+                text: 'infoLink: ' + model.infoLink
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'message: ' + root.model.message
+                text: 'message: ' + model.message
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'messageType: ' + root.model.messageType
+                text: 'messageType: ' + model.messageType
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'enableRss: ' + (root.model.enableRss ? "yes" : "no")
+                text: 'enableRss: ' + (model.enableRss ? "yes" : "no")
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'enableAutomaticSearch: ' + (root.model.enableAutomaticSearch ? "yes" : "no")
+                text: 'enableAutomaticSearch: ' + (model.enableAutomaticSearch ? "yes" : "no")
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'enableInteractiveSearch: ' + (root.model.enableInteractiveSearch ? "yes" : "no")
+                text: 'enableInteractiveSearch: ' + (model.enableInteractiveSearch ? "yes" : "no")
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'supportsRss: ' + (root.model.supportsRss ? "yes" : "no")
+                text: 'supportsRss: ' + (model.supportsRss ? "yes" : "no")
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'supportsSearch: ' + root.model.supportsSearch
+                text: 'supportsSearch: ' + model.supportsSearch
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'priority: ' + root.model.priority
+                text: 'priority: ' + model.priority
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width
             }
 
             Label {
-                text: 'downloadClientId: ' + root.model.downloadClientId
+                text: 'downloadClientId: ' + model.downloadClientId
                 color: Theme.highlightColor
                 wrapMode: "WordWrap"
                 width: parent.width

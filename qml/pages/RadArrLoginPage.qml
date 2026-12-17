@@ -21,7 +21,7 @@ Page {
             spacing: Theme.paddingLarge
 
             PageHeader {
-                title: qsTr("Login")
+                title: qsTr("RadArr Login")
             }
 
             ApiInfoModel {
@@ -35,10 +35,18 @@ Page {
             TextField {
                 id: apiUrlField
 
-                text: model.url
+                text: {
+                    var url = model.url
+                    if (url === "") {
+                        return "http://"
+                    }
+                    return url
+                }
+
                 readOnly: page.service.request.state === 1
                 focus: true
-                label: qsTr("API url")
+                label: qsTr("API url (default port 7878)")
+                inputMethodHints: Qt.ImhUrlCharactersOnly
                 validator: RegExpValidator { regExp: /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/ }
                 EnterKey.enabled: acceptableInput
                 EnterKey.iconSource: "image://theme/icon-m-enter-next"

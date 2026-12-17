@@ -18,6 +18,8 @@ SOURCES += src/harbour-squidarr.cpp \
     src/api.cpp \
     src/apiworker.cpp \
     src/app.cpp \
+    src/commands/command.cpp \
+    src/commands/radarrloadindexercommand.cpp \
     src/forms/form.cpp \
     src/forms/nullform.cpp \
     src/logger.cpp \
@@ -30,20 +32,29 @@ SOURCES += src/harbour-squidarr.cpp \
     src/models/radarrindexerfieldselectoptions.cpp \
     src/models/radarrindexeslistmodel.cpp \
     src/models/radarrindexlistitem.cpp \
+    src/models/radarrmovieimage.cpp \
+    src/models/radarrmovieimages.cpp \
+    src/models/radarrmovielistitem.cpp \
+    src/models/radarrmovieslistmodel.cpp \
     src/models/requestinfo.cpp \
     src/services/authservice.cpp \
+    src/services/commandrunner.cpp \
     src/services/radarrindexerservice.cpp \
+    src/services/radarrmovieservice.cpp \
     src/settings.cpp
 
 DISTFILES += qml/harbour-squidarr.qml \
     qml/components/Badge.qml \
     qml/components/FullPageRequestProgress.qml \
     qml/components/RadArrIndexerListItem.qml \
+    qml/components/RadArrMovieGridItem.qml \
+    qml/components/Radarr/RadarrIcon.qml \
     qml/cover/CoverPage.qml \
     qml/dialogs/LogoutDialog.qml \
     qml/pages/HomePage.qml \
     qml/pages/RadArrIndexerPage.qml \
     qml/pages/RadArrIndexersPage.qml \
+    qml/pages/RadArrMoviesPage.qml \
     qml/pages/RadArrLoginPage.qml \
     qml/pages/RadArrLogoutPage.qml \
     rpm/harbour-squidarr.changes.in \
@@ -68,6 +79,8 @@ HEADERS += \
     src/api.h \
     src/apiworker.h \
     src/app.h \
+    src/commands/command.h \
+    src/commands/radarrloadindexercommand.h \
     src/forms/form.h \
     src/forms/nullform.h \
     src/logger.h \
@@ -80,7 +93,17 @@ HEADERS += \
     src/models/radarrindexerfieldselectoptions.h \
     src/models/radarrindexeslistmodel.h \
     src/models/radarrindexlistitem.h \
+    src/models/radarrmovieimage.h \
+    src/models/radarrmovieimages.h \
+    src/models/radarrmovielistitem.h \
+    src/models/radarrmovieslistmodel.h \
     src/models/requestinfo.h \
     src/services/authservice.h \
+    src/services/commandrunner.h \
+    src/services/entitymanager.h \
     src/services/radarrindexerservice.h \
+    src/services/radarrmovieservice.h \
     src/settings.h
+
+RESOURCES += \
+    qml.qrc

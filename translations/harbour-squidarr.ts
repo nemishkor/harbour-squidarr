@@ -29,6 +29,10 @@
         <source>Login</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Movies</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LogoutDialog</name>
@@ -54,14 +58,6 @@
 </context>
 <context>
     <name>RadArrLoginPage</name>
-    <message>
-        <source>Login</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>API url</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message>
         <source>API key</source>
         <translation type="unfinished"></translation>
@@ -90,6 +86,14 @@
         <source>Save and continue</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>RadArr Login</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>API url (default port 7878)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RadArrLogoutPage</name>
@@ -103,6 +107,28 @@
     </message>
     <message>
         <source>Confirm</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RadArrMovieGridItem</name>
+    <message>
+        <source>Downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RadArrMoviesPage</name>
+    <message>
+        <source>There are no movies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Movies</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

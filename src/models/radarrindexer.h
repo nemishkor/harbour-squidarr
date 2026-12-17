@@ -7,7 +7,7 @@
 class RadArrIndexer : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(int id READ getId WRITE setId NOTIFY idChanged)
+    Q_PROPERTY(int entityId READ getId WRITE setId NOTIFY idChanged)
     Q_PROPERTY(QString name READ getName WRITE setName NOTIFY nameChanged)
     Q_PROPERTY(QString implementationName READ getImplementationName WRITE setImplementationName NOTIFY implementationNameChanged)
     Q_PROPERTY(QString implementation READ getImplementation WRITE setImplementation NOTIFY implementationChanged)

@@ -10,6 +10,7 @@ Api::Api(Settings &settings, QObject *parent) :
     setupWorker(ApiInfo, SIGNAL(loadApiInfoDone(QByteArray &)));
     setupWorker(GetIndexers, SIGNAL(getIndexersDone(QByteArray &)));
     setupWorker(GetIndexer, SIGNAL(getIndexerDone(QByteArray &)));
+    setupWorker(GetMovies, SIGNAL(getMoviesDone(QByteArray &)));
 }
 
 RequestInfo *Api::getRequestInfo(WorkerName name)
@@ -31,6 +32,11 @@ void Api::getIndexers()
 void Api::getIndexer(int id)
 {
     getResource(GetIndexer, QString("indexer/").append(QString::number(id)));
+}
+
+void Api::getMovies()
+{
+    getResource(GetMovies, "movie");
 }
 
 void Api::getResource(WorkerName workerName, const Form &form)

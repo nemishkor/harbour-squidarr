@@ -21,6 +21,7 @@ public:
         ApiInfo = 0,
         GetIndexers,
         GetIndexer,
+        GetMovies,
     };
 
     explicit Api(Settings &settings, QObject *parent = nullptr);
@@ -31,6 +32,7 @@ public:
     void getApiInfo(const QString &url, const QString &key);
     void getIndexers();
     void getIndexer(int id);
+    void getMovies();
 
 private:
     Settings &settings;
@@ -69,6 +71,7 @@ signals:
     void loadApiInfoDone(QByteArray &);
     void getIndexersDone(QByteArray &);
     void getIndexerDone(QByteArray &);
+    void getMoviesDone(QByteArray &);
 
 };
 
