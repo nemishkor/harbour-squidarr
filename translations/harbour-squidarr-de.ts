@@ -56,14 +56,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>List</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Grid</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>IMDb rating</source>
         <translation type="unfinished"></translation>
     </message>
@@ -197,18 +189,6 @@
 <context>
     <name>RadArrMoviesSortDialog</name>
     <message>
-        <source>Sorting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Sort by</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Added</source>
         <translation type="unfinished"></translation>
     </message>
@@ -221,30 +201,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Release date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Status</source>
         <translation type="unfinished"></translation>
     </message>
-</context>
-<context>
-    <name>RadArrMoviesViewModeDialog</name>
     <message>
-        <source>View mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Grid</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>List</source>
+        <source>Sort by</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

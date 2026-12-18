@@ -56,7 +56,6 @@ DISTFILES += qml/harbour-squidarr.qml \
     qml/cover/CoverPage.qml \
     qml/dialogs/LogoutDialog.qml \
     qml/dialogs/RadArrMoviesSortDialog.qml \
-    qml/dialogs/RadArrMoviesViewModeDialog.qml \
     qml/pages/HomePage.qml \
     qml/pages/RadArrIndexerPage.qml \
     qml/pages/RadArrIndexersPage.qml \

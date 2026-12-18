@@ -17,7 +17,7 @@ Column {
     }
 
     width: parent.width
-    height: pageHeader.height + viewModeItem.height + sortByItem.height
+    height: pageHeader.height + row.height
 
     PageHeader {
         id: pageHeader
@@ -35,59 +35,55 @@ Column {
         }
     }
 
-    BackgroundItem {
-        id: viewModeItem
-
+    Row {
+        id: row
         width: parent.width
 
-        onClicked: {
-            var dialog = pageStack.push(
-                        Qt.resolvedUrl("../../dialogs/RadArrMoviesViewModeDialog.qml"),
-                        { viewMode: app.settings.radarrMoviesViewMode })
-            dialog.accepted.connect(function() {
-                app.settings.radarrMoviesViewMode = dialog.viewMode
-            })
+        BackgroundItem {
+            id: viewModeItem
+
+            width: parent.width / 2
+
+            onClicked: {
+                if (app.settings.radarrMoviesViewMode === "list")
+                    app.settings.radarrMoviesViewMode = "grid"
+                else
+                    app.settings.radarrMoviesViewMode = "list"
+            }
+
+            Label {
+                id: viewModeLabel
+
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.horizontalPageMargin
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("View mode")
+                color: viewModeItem.highlighted ? Theme.highlightColor : Theme.primaryColor
+            }
+
+            Image {
+                source: (app.settings.radarrMoviesViewMode === "list" ? "image://theme/icon-m-menu?" : "image://theme/icon-m-add-to-grid?") + Theme.highlightColor
+                anchors.left: viewModeLabel.right
+                anchors.leftMargin: Theme.paddingMedium
+                anchors.verticalCenter: parent.verticalCenter
+            }
         }
 
-        Label {
-            id: viewModeLabel
-
-            anchors.left: parent.left
-            anchors.leftMargin: Theme.horizontalPageMargin
-            anchors.right: parent.right
-            anchors.rightMargin: Theme.horizontalPageMargin
-            anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("View mode") + ": " + (app.settings.radarrMoviesViewMode === "list" ? qsTr("List") : qsTr("Grid"))
-            color: viewModeItem.highlighted ? Theme.highlightColor : Theme.primaryColor
-            truncationMode: TruncationMode.Fade
-        }
-    }
-
-    BackgroundItem {
-        id: sortByItem
-
-        width: parent.width
-
-        onClicked: {
-            var dialog = pageStack.push(
-                        Qt.resolvedUrl("../../dialogs/RadArrMoviesSortDialog.qml"),
-                        { sortBy: app.settings.radarrMoviesSortBy })
-            dialog.accepted.connect(function() {
-                app.settings.radarrMoviesSortBy = dialog.sortBy
-            })
-        }
-
-        Label {
+        ValueButton {
             id: sortByLabel
 
-            anchors.left: parent.left
-            anchors.leftMargin: Theme.horizontalPageMargin
-            anchors.right: parent.right
-            anchors.rightMargin: Theme.horizontalPageMargin
-            anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Sort by") + ": " + header.sortByText(app.settings.radarrMoviesSortBy)
-            color: sortByItem.highlighted ? Theme.highlightColor : Theme.primaryColor
-            truncationMode: TruncationMode.Fade
+            label: qsTr("Sort by")
+            value: header.sortByText(app.settings.radarrMoviesSortBy)
+            width: parent.width / 2
+
+            onClicked: {
+                var dialog = pageStack.push(
+                            Qt.resolvedUrl("../../dialogs/RadArrMoviesSortDialog.qml"),
+                            { sortBy: app.settings.radarrMoviesSortBy })
+                dialog.accepted.connect(function() {
+                    app.settings.radarrMoviesSortBy = dialog.sortBy
+                })
+            }
         }
     }
 }
